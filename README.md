@@ -52,3 +52,21 @@ For every slot and battery level it maximizes immediate utility plus the best
 achievable future score. Backtracking the choices costs 24 lookups after
 the backward pass. This is an upper bound for evaluation only. An online
 agent cannot tell whether a model will be right before it runs.
+
+## Reinforcement learning
+
+`sunslot.learning.Learner` replays each labeled day backwards. At every
+observed (hour, priority, noise) it updates the action values for all 13
+battery levels and all affordable actions. The next state uses the observed
+next harvest, capped at 12. The update is
+
+```text
+Q(s,a) ← Q(s,a) + visits(s)^(-0.65) × [r + max Q(next,·) − Q(s,a)]
+```
+
+The terminal continuation is zero. This uses full feedback because the logs
+contain both features and the label even if the simulator would have slept.
+The scheduler cannot affect weather or demand. Cloud persistence is only
+partially observable. A real device logging only chosen actions would need a
+different training strategy. The frozen policy has 1,248 entries. Unvisited
+states default to sleep and ties favor lower cost.
