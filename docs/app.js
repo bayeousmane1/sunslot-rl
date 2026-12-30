@@ -4,7 +4,12 @@ const $ = id => document.getElementById(id);
 const {policies, compare, toCSV, parseCSV} = SunSlot;
 const {traces, report} = SunSlotData;
 const locale = {
-  kicker: ["Simulation · IA embarquée", "Simulation · Edge AI"],
+  kicker: ["Simulation · Q-learning", "Simulation · Q-learning"],
+  pageTitle: ["SunSlot RL · Capteur solaire sur 24 heures", "SunSlot RL · 24 hours on a solar sensor"],
+  description: [
+    "Compare les décisions du Q-learning et de trois stratégies de référence sur 24 heures avec un capteur solaire. Importe une journée au format CSV.",
+    "Compare Q-learning and three baseline policies on a solar sensor over 24 hours. Import a day of readings as CSV."
+  ],
   title: ["24 heures sur batterie solaire", "24 hours on a solar battery"],
   lead: ["Utiliser le modèle le plus précis ou garder de l’énergie pour une urgence ?", "Run the most accurate model now or save energy for an urgent event?"],
   upload: ["Importer un CSV", "Import CSV"], download: ["Exporter ↓", "Export CSV ↓"],
@@ -55,6 +60,8 @@ const print = (id, value) => { $(id).textContent = value; };
 
 function translate() {
   document.documentElement.lang = lang ? "en" : "fr";
+  document.title = t("pageTitle");
+  document.querySelector('meta[name="description"]').content = t("description");
   print("lang", lang ? "FR" : "EN");
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = t(node.dataset.t);
   $("policy").replaceChildren(...policies.map(k => new Option(t(k), k)));

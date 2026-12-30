@@ -23,6 +23,10 @@ def main():
             link = page.locator(f'.artifacts a[download="{name}"]')
             expect(link).to_have_attribute("href", name)
             assert link.inner_text().strip()
+        assert "Capteur solaire" in page.title()
+        meta = page.locator('meta[name="description"]')
+        assert "capteur solaire" in meta.get_attribute("content")
+        assert "Q-learning" in page.locator(".eyebrow").text_content()
         assert page.locator("#score").inner_text() == "26"
         page.locator("button[data-case=overcast]").click()
         assert page.locator("#score").inner_text() == "10"
@@ -32,6 +36,8 @@ def main():
         assert page.locator("#charge").inner_text() == "12 / 12"
         page.locator("#lang").click()
         assert page.locator("html").get_attribute("lang") == "en"
+        assert "solar sensor" in page.title()
+        assert "solar sensor" in meta.get_attribute("content")
         page.locator("#policy").select_option("oracle")
         assert page.locator("#active").inner_text().startswith("Oracle")
         page.locator("#slots button").last.click()
