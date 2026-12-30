@@ -105,3 +105,15 @@ full. The host example reads both features from a trusted CSV to emulate a
 sensor. The parity test compiles C99, checks every state and all 130,050
 feature/noise combinations against Python. No hardware power measurements
 are implied.
+
+## Interactive replay
+
+Open [docs/index.html](docs/index.html) locally in a browser. Use the
+language switch for English. Change the initial charge, switch policy,
+explore one of eight independent sample days per scenario or import a
+numeric CSV like the example. Decisions can be exported for all five
+strategies. The page processes files locally.
+
+Rebuild the embedded data with `python -m sunslot.site`. Node.js 18+ and
+a C99 compiler enable the parity tests. For the optional browser checks,
+install Playwright for Python with Chromium and run `python checks/browser.py`.
