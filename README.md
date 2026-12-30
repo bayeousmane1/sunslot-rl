@@ -70,3 +70,22 @@ The scheduler cannot affect weather or demand. Cloud persistence is only
 partially observable. A real device logging only chosen actions would need a
 different training strategy. The frozen policy has 1,248 entries. Unvisited
 states default to sleep and ties favor lower cost.
+
+## Benchmark and replay
+
+```sh
+python -m sunslot benchmark
+python -m sunslot replay out/bundle.json examples/day.csv > out/steps.csv
+```
+
+This writes a versioned model bundle, a demo day and `results.json` in
+`out/`. Use `--train-days 100 --test-days 20` for a quick check.
+The classifier uses 128 days (seeds 0–127). The policy sees 2,048 mixed
+days from seed 10000. Testing starts at 200000 with 512 days per scenario.
+Overcast halves each hourly harvest, rounded down. Night shift raises the
+chance of urgent events after 18:00 from 22% to 65%.
+
+The bootstrap resamples whole paired days 2,000 times, with the trained
+model fixed. It measures test-day uncertainty only. Metrics other than
+accuracy are daily averages. Accuracy runs each model on every event,
+including the ones an online controller would skip.
