@@ -89,3 +89,19 @@ The bootstrap resamples whole paired days 2,000 times, with the trained
 model fixed. It measures test-day uncertainty only. Metrics other than
 accuracy are daily averages. Accuracy runs each model on every event,
 including the ones an online controller would skip.
+
+## Embedded inference
+
+```sh
+python -m sunslot export-c out/bundle.json > out/sunslot.h
+cc -std=c99 -Os -Iout examples/sensor.c -o out/sensor
+out/sensor < examples/day.csv
+```
+
+The header needs only `stdint.h`. Its packed decision table takes 312 bytes,
+excluding code and classifier constants. Read priority and signal quality
+before dispatch. Acquire amplitude for either model, and spectrum only for
+full. The host example reads both features from a trusted CSV to emulate a
+sensor. The parity test compiles C99, checks every state and all 130,050
+feature/noise combinations against Python. No hardware power measurements
+are implied.
