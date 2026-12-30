@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" role="img" aria-labelledby="title description" font-family="DejaVu Sans, sans-serif">
+<title id="title">Daily utility gain over the reserve rule</title>
+<desc id="description">Gold dots show the reference model. Lines show paired 95% bootstrap intervals. Four further fits per scenario appear below in teal.</desc>
+<rect width="920" height="360" rx="18" fill="#12233b"/>
+<text x="32" y="43" font-size="25" fill="#ecf1f8" font-weight="700" text-anchor="start">Q-learning vs. reserve</text>
+<text x="888" y="42" font-size="16" fill="#bfd0e4" font-weight="400" text-anchor="end">512 simulated days per scenario</text>
+<text x="32" y="77" font-size="17" fill="#bfd0e4" font-weight="400" text-anchor="start">Mean gain in utility points per day</text>
+<path d="M183 110v181" stroke="#8ca3bc"/>
+<text x="183" y="100" font-size="14" fill="#bfd0e4" font-weight="400" text-anchor="middle">0</text>
+<path d="M279 110v181" stroke="#324660"/>
+<text x="279" y="100" font-size="14" fill="#bfd0e4" font-weight="400" text-anchor="middle">1</text>
+<path d="M375 110v181" stroke="#324660"/>
+<text x="375" y="100" font-size="14" fill="#bfd0e4" font-weight="400" text-anchor="middle">2</text>
+<path d="M471 110v181" stroke="#324660"/>
+<text x="471" y="100" font-size="14" fill="#bfd0e4" font-weight="400" text-anchor="middle">3</text>
+<path d="M567 110v181" stroke="#324660"/>
+<text x="567" y="100" font-size="14" fill="#bfd0e4" font-weight="400" text-anchor="middle">4</text>
+<path d="M663 110v181" stroke="#324660"/>
+<text x="663" y="100" font-size="14" fill="#bfd0e4" font-weight="400" text-anchor="middle">5</text>
+<path d="M759 110v181" stroke="#324660"/>
+<text x="759" y="100" font-size="14" fill="#bfd0e4" font-weight="400" text-anchor="middle">6</text>
+<text x="32" y="138" font-size="18" fill="#ecf1f8" font-weight="700" text-anchor="start">Mixed sun</text>
+<text x="888" y="138" font-size="22" fill="#ffb644" font-weight="700" text-anchor="end">+2.40</text>
+<path stroke="#ffb644" stroke-width="3" d="M383.625 131H444.75M383.625 125v12M444.75 125v12"/>
+<circle cx="413.8125" cy="131" r="6" fill="#ffb644"/>
+<circle cx="422.4375" cy="144" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="395.8125" cy="148" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="426.5625" cy="152" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="411.75" cy="156" r="4" fill="#5de1c5" stroke="#12233b"/>
+<text x="32" y="204" font-size="18" fill="#ecf1f8" font-weight="700" text-anchor="start">Overcast</text>
+<text x="888" y="204" font-size="22" fill="#ffb644" font-weight="700" text-anchor="end">+0.45</text>
+<path stroke="#ffb644" stroke-width="3" d="M191.625 197H261.5625M191.625 191v12M261.5625 191v12"/>
+<circle cx="226.125" cy="197" r="6" fill="#ffb644"/>
+<circle cx="274.5" cy="210" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="215.0625" cy="214" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="266.4375" cy="218" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="286.6875" cy="222" r="4" fill="#5de1c5" stroke="#12233b"/>
+<text x="32" y="270" font-size="18" fill="#ecf1f8" font-weight="700" text-anchor="start">Night shift</text>
+<text x="888" y="270" font-size="22" fill="#ffb644" font-weight="700" text-anchor="end">+5.07</text>
+<path stroke="#ffb644" stroke-width="3" d="M624.375 263H715.5M624.375 257v12M715.5 257v12"/>
+<circle cx="669.9375" cy="263" r="6" fill="#ffb644"/>
+<circle cx="708.9375" cy="276" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="649.5" cy="280" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="675.5625" cy="284" r="4" fill="#5de1c5" stroke="#12233b"/>
+<circle cx="684.1875" cy="288" r="4" fill="#5de1c5" stroke="#12233b"/>
+<path d="M33 326h34" stroke="#ffb644" stroke-width="3"/>
+<circle cx="50" cy="326" r="6" fill="#ffb644"/>
+<text x="81" y="332" font-size="16" fill="#bfd0e4" font-weight="400" text-anchor="start">Reference fit with 95% paired interval</text>
+<circle cx="505" cy="326" r="5" fill="#5de1c5"/>
+<text x="521" y="332" font-size="16" fill="#bfd0e4" font-weight="400" text-anchor="start">Four additional fits on separate data</text>
+</svg>
