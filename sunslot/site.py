@@ -1,7 +1,9 @@
 """Rebuild the public demo from the reference run. No private inputs."""
 
 import json
+import re
 from dataclasses import asdict, astuple
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -25,6 +27,22 @@ def script(bundle: Bundle, results: dict, days: int = 8) -> str:
             "globalThis.SunSlotData = " + json.dumps(payload, separators=(",", ":")) + ";\n")
 
 
+ASSETS = ("style.css", "engine.js", "lab-data.js", "app.js", "mark.svg")
+
+
+def version_assets(directory: Path, html: str) -> str:
+    """Let cached assets survive deployments only if their contents match."""
+    for name in ASSETS:
+        # Keep relative URLs so the same page also works from a source zip.
+        text = (directory / name).read_text(encoding="utf-8")
+        revision = sha256(text.encode("utf-8")).hexdigest()[:12]
+        pattern = r'((?:href|src)="%s)(?:[?]v=[0-9a-f]+)?"' % re.escape(name)
+        html, count = re.subn(pattern, lambda m: f'{m[1]}?v={revision}"', html)
+        if not count:
+            raise ValueError(f"missing local asset reference for {name}")
+    return html
+
+
 def main():
     with TemporaryDirectory() as tmp:
         report = benchmark(Path(tmp), 2048, 512)
@@ -34,6 +52,8 @@ def main():
         (destination / "sunslot.h").write_text(header(bundle), encoding="utf-8")
         for filename in ("bundle.json", "day.csv"):
             (destination / filename).write_bytes((Path(tmp) / filename).read_bytes())
+        page = destination / "index.html"
+        page.write_text(version_assets(destination, page.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 if __name__ == "__main__":
