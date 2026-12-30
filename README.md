@@ -181,7 +181,9 @@ explore one of eight independent sample days per scenario or import a
 numeric CSV like the example. Decisions can be exported for all five
 strategies. The page processes files locally.
 
-Rebuild the embedded data with `python -m sunslot.site`. Node.js 18+ and
+Run `python -m sunslot.site` after changing the data, scripts, stylesheet
+or icon. This rebuilds the reference files and adds a content version to
+local asset URLs so a new page loads matching scripts. Node.js 18+ and
 a C99 compiler enable the parity tests. For the optional browser checks,
 install Playwright for Python with Chromium and run `python checks/browser.py`.
 
