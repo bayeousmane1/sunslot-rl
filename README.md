@@ -44,3 +44,11 @@ An online policy sees only slot, available charge, priority and the noise
 flag. It cannot inspect future harvest, features or labels. Built-in policies
 include `greedy` (highest affordable cost), `frugal` (tiny) and `reserve`
 (a hand-coded rule protecting three units for urgent requests).
+
+## A ceiling for the score
+
+`sunslot.oracle.hindsight` sees the entire day, including the true labels.
+For every slot and battery level it maximizes immediate utility plus the best
+achievable future score. Backtracking the choices costs 24 lookups after
+the backward pass. This is an upper bound for evaluation only. An online
+agent cannot tell whether a model will be right before it runs.
