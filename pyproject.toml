@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sunslot-rl"
+version = "0.1.0"
+description = "Learning to schedule inference on a solar-powered sensor"
+requires-python = ">=3.10"
+dependencies = []
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["sunslot"]
