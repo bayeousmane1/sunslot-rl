@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from .data import read_day
+from .export import header
 from .experiment import Bundle, benchmark, compare
 
 
@@ -19,6 +20,8 @@ def main() -> None:
     play = commands.add_parser("replay", help="write hourly decisions to standard output")
     play.add_argument("bundle", type=Path)
     play.add_argument("day", type=Path)
+    export = commands.add_parser("export-c", help="emit a standalone C99 header on stdout")
+    export.add_argument("bundle", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "benchmark":
@@ -29,6 +32,8 @@ def main() -> None:
                 scores = "  ".join(f"{p}={m['score']:.2f}" for p, m in result["means"].items())
                 print(f"{name:12} {scores} | {stats['delta']:+.2f}"
                       f" [{stats['low']:+.2f}, {stats['high']:+.2f}]")
+        elif args.command == "export-c":
+            sys.stdout.write(header(Bundle.load(args.bundle)))
         else:
             day = read_day(args.day)
             histories = compare(day, Bundle.load(args.bundle))
