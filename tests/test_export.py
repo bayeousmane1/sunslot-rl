@@ -8,7 +8,7 @@ from pathlib import Path
 
 from sunslot.data import sample
 from sunslot.env import Action, simulate
-from sunslot.experiment import learn
+from sunslot.experiment import Bundle, learn
 from sunslot.learning import states
 
 PROBE = """
@@ -39,13 +39,21 @@ int main(void) {
 @unittest.skipUnless(shutil.which("cc"), "C compiler unavailable")
 class ExportTests(unittest.TestCase):
     def test_compiled_parity(self):
-        bundle = learn(64)
+        self.check_bundle(learn(64))
+
+    def test_published_header_parity(self):
+        self.check_bundle(Bundle.load(Path("docs/bundle.json")), Path("docs/sunslot.h"))
+
+    def check_bundle(self, bundle, published=None):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             model = root / "bundle.json"
             bundle.save(model)
             command = [sys.executable, "-m", "sunslot", "export-c", str(model)]
-            (root / "sunslot.h").write_bytes(subprocess.check_output(command))
+            generated = subprocess.check_output(command)
+            if published is not None:
+                self.assertEqual(published.read_bytes(), generated)
+            (root / "sunslot.h").write_bytes(generated)
             (root / "probe.c").write_text(PROBE)
             flags = ["cc", "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I", folder]
             binary = str(root / "test")

@@ -97,6 +97,8 @@ h2 { font-size:21px; line-height:1.2; letter-spacing:-.6px }
 .bench-grid strong { font-size:25px; display:block; color:var(--ink); letter-spacing:-.6px; margin:3px 0 }
 .bench-grid small { font-size:13px }
 .bench p.note { font-size:12px; margin-bottom:0 }
+.artifacts { display:flex; flex-wrap:wrap; align-items:center; gap:9px 22px; border-top:1px solid var(--rule); padding-top:16px; margin-top:18px }
+.artifacts a { font-size:14px; font-weight:600; overflow-wrap:anywhere }
 details { margin-top:17px }
 summary { cursor:pointer; font-weight:650 }
 footer { gap:20px; padding:24px 0 34px; font-size:13px; color:var(--dim); flex-wrap:wrap }

@@ -19,6 +19,10 @@ def main():
             if os.getenv("CAPTURE"):
                 page.screenshot(path=f"out/demo-{width}.png", full_page=True)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        for name in ("day.csv", "bundle.json", "sunslot.h"):
+            link = page.locator(f'.artifacts a[download="{name}"]')
+            expect(link).to_have_attribute("href", name)
+            assert link.inner_text().strip()
         assert page.locator("#score").inner_text() == "26"
         page.locator("button[data-case=overcast]").click()
         assert page.locator("#score").inner_text() == "10"

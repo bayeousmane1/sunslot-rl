@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from .data import SCENARIOS, sample
 from .experiment import DEMO, Bundle, benchmark
+from .export import header
 
 
 def script(bundle: Bundle, results: dict, days: int = 8) -> str:
@@ -28,7 +29,11 @@ def main():
     with TemporaryDirectory() as tmp:
         report = benchmark(Path(tmp), 2048, 512)
         bundle = Bundle.load(Path(tmp) / "bundle.json")
-        Path("docs/lab-data.js").write_text(script(bundle, report), encoding="utf-8")
+        destination = Path("docs")
+        (destination / "lab-data.js").write_text(script(bundle, report), encoding="utf-8")
+        (destination / "sunslot.h").write_text(header(bundle), encoding="utf-8")
+        for filename in ("bundle.json", "day.csv"):
+            (destination / filename).write_bytes((Path(tmp) / filename).read_bytes())
 
 
 if __name__ == "__main__":
