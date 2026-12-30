@@ -51,6 +51,25 @@ python -m sunslot replay out/bundle.json examples/day.csv > out/steps.csv
 Open `out/steps.csv` to see the action, remaining charge and reward for every
 hour and policy. For a shorter run use `python -m sunslot benchmark --train-days 100 --test-days 20`.
 
+### Replay the published model without training
+
+The [JSON bundle](docs/bundle.json), [C99 header](docs/sunslot.h) and
+[first mixed-sun trace](docs/day.csv) all come from the same reference fit
+and demo run. The browser lab offers these files under **Reference files**.
+Its replay controls and local CSV imports leave the downloads unchanged.
+
+```sh
+python -m sunslot replay docs/bundle.json docs/day.csv
+mkdir -p out
+cc -std=c99 -Os -Idocs examples/sensor.c -o out/sensor
+out/sensor < docs/day.csv
+```
+
+With the default battery, the Q-learning policy scores 26 on this one
+day. The C example emits the action, prediction and remaining charge.
+The action codes are 0 for sleep, 1 for tiny and 2 for full. A prediction
+of −1 means the device abstained.
+
 ## Data format
 
 [Example CSV](examples/day.csv) · One row per hour starting at 06:00.

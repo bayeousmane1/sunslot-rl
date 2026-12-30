@@ -46,7 +46,7 @@ jobs:
       - name: Check that the published data matches training
         run: |
           python -m sunslot.site
-          git diff --exit-code -- docs/lab-data.js
+          git diff --exit-code -- docs/lab-data.js docs/bundle.json docs/sunslot.h docs/day.csv
       - run: python -m pip install playwright==1.66.1
       - run: python -m playwright install --with-deps chromium
       - run: python checks/browser.py

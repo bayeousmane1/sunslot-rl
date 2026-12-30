@@ -1,15 +1,29 @@
 import json
+from dataclasses import asdict, astuple
 import shutil
 import subprocess
 import unittest
 from pathlib import Path
 
-from sunslot.data import SCENARIOS, Event, sample
+from sunslot.data import SCENARIOS, Event, read_day, sample
 from sunslot.env import Action, frugal, greedy, reserve, simulate
-from sunslot.experiment import DEMO
+from sunslot.experiment import DEMO, Bundle
 from sunslot.learning import PolicyTable
 from sunslot.models import Models
 from sunslot.oracle import hindsight
+
+
+class ReferenceFilesTests(unittest.TestCase):
+    def test_downloads_match_interactive_lab(self):
+        docs = Path("docs")
+        script = (docs / "lab-data.js").read_text()
+        data = json.loads(script.split(" = ", 1)[1].strip().rstrip(";"))
+        bundle = Bundle.load(docs / "bundle.json")
+        self.assertEqual(data["models"], json.loads(json.dumps(asdict(bundle.models))))
+        self.assertEqual(data["decisions"], "".join(str(int(a)) for a in bundle.policy.decisions))
+        day = read_day(docs / "day.csv")
+        self.assertEqual([list(astuple(e)) for e in day], data["traces"]["mixed"][0])
+        self.assertEqual(data["report"], json.loads(Path("results/benchmark.json").read_text()))
 
 
 @unittest.skipUnless(shutil.which("node"), "Node.js unavailable")
