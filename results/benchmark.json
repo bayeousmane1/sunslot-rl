@@ -1,0 +1,145 @@
+{
+  "schema": "sunslot-v1",
+  "train_days": 2048,
+  "test_days": 512,
+  "first_train_seed": 10000,
+  "first_test_seed": 200000,
+  "accuracy": {
+    "tiny": 0.7742513020833334,
+    "full": 0.9589029947916666
+  },
+  "scenarios": {
+    "mixed": {
+      "means": {
+        "greedy": {
+          "score": 14.869140625,
+          "energy": 24.833984375,
+          "served": 11.923828125,
+          "errors": 1.462890625,
+          "urgent_correct": 2.30859375
+        },
+        "frugal": {
+          "score": 18.056640625,
+          "energy": 20.1796875,
+          "served": 20.1796875,
+          "errors": 4.544921875,
+          "urgent_correct": 3.349609375
+        },
+        "reserve": {
+          "score": 21.60546875,
+          "energy": 19.900390625,
+          "served": 13.013671875,
+          "errors": 1.1796875,
+          "urgent_correct": 4.232421875
+        },
+        "q": {
+          "score": 24.009765625,
+          "energy": 22.232421875,
+          "served": 15.466796875,
+          "errors": 1.40625,
+          "urgent_correct": 4.29296875
+        },
+        "oracle": {
+          "score": 32.521484375,
+          "energy": 21.119140625,
+          "served": 17.580078125,
+          "errors": 0,
+          "urgent_correct": 4.98046875
+        }
+      },
+      "q_minus_reserve": {
+        "delta": 2.404296875,
+        "low": 2.08984375,
+        "high": 2.7265625
+      }
+    },
+    "overcast": {
+      "means": {
+        "greedy": {
+          "score": 8.1953125,
+          "energy": 10.533203125,
+          "served": 8.189453125,
+          "errors": 1.62890625,
+          "urgent_correct": 1.458984375
+        },
+        "frugal": {
+          "score": 9.544921875,
+          "energy": 10.533203125,
+          "served": 10.533203125,
+          "errors": 2.333984375,
+          "urgent_correct": 1.76953125
+        },
+        "reserve": {
+          "score": 14.41015625,
+          "energy": 10.001953125,
+          "served": 7.587890625,
+          "errors": 0.875,
+          "urgent_correct": 3.4765625
+        },
+        "q": {
+          "score": 14.859375,
+          "energy": 10.46875,
+          "served": 8.8984375,
+          "errors": 0.974609375,
+          "urgent_correct": 3.125
+        },
+        "oracle": {
+          "score": 22.640625,
+          "energy": 10.53125,
+          "served": 9.22265625,
+          "errors": 0,
+          "urgent_correct": 4.47265625
+        }
+      },
+      "q_minus_reserve": {
+        "delta": 0.44921875,
+        "low": 0.08984375,
+        "high": 0.818359375
+      }
+    },
+    "night-shift": {
+      "means": {
+        "greedy": {
+          "score": 15.390625,
+          "energy": 24.833984375,
+          "served": 11.923828125,
+          "errors": 1.462890625,
+          "urgent_correct": 2.509765625
+        },
+        "frugal": {
+          "score": 24.021484375,
+          "energy": 20.1796875,
+          "served": 20.1796875,
+          "errors": 4.544921875,
+          "urgent_correct": 6.1953125
+        },
+        "reserve": {
+          "score": 25.57421875,
+          "energy": 20.88671875,
+          "served": 13.33984375,
+          "errors": 1.37109375,
+          "urgent_correct": 5.88671875
+        },
+        "q": {
+          "score": 30.646484375,
+          "energy": 22.322265625,
+          "served": 14.962890625,
+          "errors": 1.357421875,
+          "urgent_correct": 6.939453125
+        },
+        "oracle": {
+          "score": 45.26953125,
+          "energy": 21.166015625,
+          "served": 16.916015625,
+          "errors": 0,
+          "urgent_correct": 9.451171875
+        }
+      },
+      "q_minus_reserve": {
+        "delta": 5.072265625,
+        "low": 4.59765625,
+        "high": 5.546875
+      }
+    }
+  }
+}

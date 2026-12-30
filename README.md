@@ -1,17 +1,57 @@
 # SunSlot RL
 
-How should a solar-powered sensor spend its last units of energy? SunSlot
-simulates a day of inference requests with unpredictable clouds, priorities
-and signal quality.
+[![CI](https://github.com/bayeousmane1/sunslot-rl/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bayeousmane1/sunslot-rl/actions/workflows/ci.yml)
+[**Démo en français**](https://bayeousmane1.github.io/sunslot-rl/) ·
+[**Interactive lab in English**](https://bayeousmane1.github.io/sunslot-rl/?lang=en) ·
+[Example CSV](examples/day.csv) · [Q&A](https://github.com/bayeousmane1/sunslot-rl/discussions/categories/q-a)
 
-## Reproduce a day
+**Should a solar sensor spend its last three units of energy on a noisy
+reading, or save them for an urgent event after sunset?** SunSlot trains two
+classifiers and a Q-learning scheduler, then packs the scheduler into a
+312-byte lookup table for C99.
 
-From the repository root, use Python 3.10 or later. No runtime dependencies.
+Dans la démo, choisis une journée, règle la charge initiale et compare les
+décisions heure par heure. Tu peux aussi importer tes données au format CSV.
+Le calcul se fait dans ton navigateur.
+
+## What changes when the sun goes down?
+
+[![Mean daily score gains of 2.40 points in mixed sun, 0.45 in overcast conditions and 5.07 on the night shift.](results/gains.svg)](https://bayeousmane1.github.io/sunslot-rl/?lang=en)
+
+A correct prediction earns one point and a mistake costs one. Urgent
+events count four times. Each column below is a mean daily score over the
+same 512 simulated days within a scenario. The oracle can see the future.
+
+| Scenario | Greedy | Frugal | Reserve | Q-learning | Oracle | Gain over reserve, 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| Mixed sun | 14.87 | 18.06 | 21.61 | **24.01** | 32.52 | +2.40 [2.09, 2.73] |
+| Overcast | 8.20 | 9.54 | 14.41 | **14.86** | 22.64 | +0.45 [0.09, 0.82] |
+| Night shift | 15.39 | 24.02 | 25.57 | **30.65** | 45.27 | +5.07 [4.60, 5.55] |
+
+The largest gain occurs when more urgent readings arrive after sunset.
+In mixed sun the agent uses **22.23** energy units per day versus **19.90**
+for reserve. Under overcast skies it serves more requests (8.90 vs 7.59)
+but correctly classifies fewer urgent ones (3.13 vs 3.48). A higher score
+can hide that trade-off. This experiment uses synthetic data throughout.
+
+[Full metrics](results/benchmark.json) · [Five training runs](results/stability.csv) ·
+[Reproduce the comparison](#reproducibility)
+
+## Quick start
+
+Run from the repository root with Python 3.10 or later. The Python benchmark
+uses only the standard library.
 
 ```sh
 python -m unittest discover -v
-python -c "from sunslot.data import sample; print(sample(42)[0])"
+python -m sunslot benchmark
+python -m sunslot replay out/bundle.json examples/day.csv > out/steps.csv
 ```
+
+Open `out/steps.csv` to see the action, remaining charge and reward for every
+hour and policy. For a shorter run use `python -m sunslot benchmark --train-days 100 --test-days 20`.
+
+## Data format
 
 [Example CSV](examples/day.csv) · One row per hour starting at 06:00.
 Slots run from 0 to 23. Harvest is an integer in simulated units, urgent
@@ -27,10 +67,6 @@ reading. Full also acquires a spectral feature and can discount amplitude in
 noise. Both learn from labeled traces with stochastic gradient descent and
 use integer weights at inference. The signal generator is deliberately
 simple, so classifier accuracy describes this simulator only.
-
-## Rights
-
-Copyright © 2026 Baye Ousmane BEYE. All rights reserved.
 
 ## Control problem
 
@@ -71,16 +107,10 @@ partially observable. A real device logging only chosen actions would need a
 different training strategy. The frozen policy has 1,248 entries. Unvisited
 states default to sleep and ties favor lower cost.
 
-## Benchmark and replay
+## Reproducibility
 
-```sh
-python -m sunslot benchmark
-python -m sunslot replay out/bundle.json examples/day.csv > out/steps.csv
-```
-
-This writes a versioned model bundle, a demo day and `results.json` in
-`out/`. Use `--train-days 100 --test-days 20` for a quick check.
-The classifier uses 128 days (seeds 0–127). The policy sees 2,048 mixed
+The default benchmark writes a versioned model bundle, a demo day and
+`results.json` in `out/`. The classifier uses 128 days (seeds 0–127). The policy sees 2,048 mixed
 days from seed 10000. Testing starts at 200000 with 512 days per scenario.
 Overcast halves each hourly harvest, rounded down. Night shift raises the
 chance of urgent events after 18:00 from 22% to 65%.
@@ -88,7 +118,24 @@ chance of urgent events after 18:00 from 22% to 65%.
 The bootstrap resamples whole paired days 2,000 times, with the trained
 model fixed. It measures test-day uncertainty only. Metrics other than
 accuracy are daily averages. Accuracy runs each model on every event,
-including the ones an online controller would skip.
+including the ones an online controller would skip. On these events the
+tiny model reaches 77.43% accuracy and the full model reaches 95.89%.
+
+The four teal dots in each row show additional fits on disjoint training
+sets. Each run retrains both classifiers and the scheduler, then reuses
+the same test days. The spread across these five fits is a sensitivity
+check. The intervals in the table apply only to the reference fit.
+
+To verify every published number and regenerate the plot, run the default
+benchmark first, then use these commands from the repository root.
+
+```sh
+cmp out/results.json results/benchmark.json
+python -m checks.stability > out/stability.csv
+cmp out/stability.csv results/stability.csv
+python -m checks.report > out/gains.svg
+cmp out/gains.svg results/gains.svg
+```
 
 ## Embedded inference
 
@@ -108,7 +155,8 @@ are implied.
 
 ## Interactive replay
 
-Open [docs/index.html](docs/index.html) locally in a browser. Use the
+Try the [live lab](https://bayeousmane1.github.io/sunslot-rl/) or open
+`docs/index.html` locally in a browser. Use the
 language switch for English. Change the initial charge, switch policy,
 explore one of eight independent sample days per scenario or import a
 numeric CSV like the example. Decisions can be exported for all five
@@ -117,3 +165,7 @@ strategies. The page processes files locally.
 Rebuild the embedded data with `python -m sunslot.site`. Node.js 18+ and
 a C99 compiler enable the parity tests. For the optional browser checks,
 install Playwright for Python with Chromium and run `python checks/browser.py`.
+
+## Rights
+
+Copyright © 2026 Baye Ousmane BEYE. All rights reserved.

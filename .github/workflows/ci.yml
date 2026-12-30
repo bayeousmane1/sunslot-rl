@@ -23,6 +23,15 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -v
+      - name: Reproduce held-out scores, five fits and the figure
+        if: matrix.python == '3.12'
+        run: |
+          python -m sunslot benchmark
+          cmp out/results.json results/benchmark.json
+          python -m checks.stability > out/stability.csv
+          cmp out/stability.csv results/stability.csv
+          python -m checks.report > out/gains.svg
+          cmp out/gains.svg results/gains.svg
 
   web:
     runs-on: ubuntu-24.04
