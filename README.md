@@ -31,3 +31,16 @@ simple, so classifier accuracy describes this simulator only.
 ## Rights
 
 Copyright © 2026 Baye Ousmane BEYE. All rights reserved.
+
+## Control problem
+
+Each episode starts with **2 of 12** energy units at 06:00. Harvest arrives
+before each decision. Excess energy spills. Sleeping costs 0 and scores 0,
+tiny costs 1, full costs 3. Correct and incorrect classifications earn +1
+and −1 respectively, multiplied by four on urgent events. Terminal energy
+has no value. Units are synthetic. This model omits idle draw and battery aging.
+
+An online policy sees only slot, available charge, priority and the noise
+flag. It cannot inspect future harvest, features or labels. Built-in policies
+include `greedy` (highest affordable cost), `frugal` (tiny) and `reserve`
+(a hand-coded rule protecting three units for urgent requests).
