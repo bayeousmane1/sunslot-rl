@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 24 hours of energy-aware AI on a solar sensor. Replay a Q-learning controller against three rules and an offline oracle.">
+  <meta name="theme-color" content="#f6f7fa">
+  <title>SunSlot RL · Solar inference lab</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lab-data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><nav class="wrap">
+    <a class="brand" href="./"><img alt="" src="mark.svg">SunSlot <b>RL</b></a>
+    <div class="tools">
+      <button id="lang" title="English / Français">EN</button>
+      <a class="git" href="https://github.com/bayeousmane1/sunslot-rl">GitHub ↗</a>
+    </div>
+  </nav></header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow" data-t="kicker"></div>
+        <h1 data-t="title"></h1>
+        <p data-t="lead"></p>
+      </div>
+      <div class="files">
+        <input id="upload" type="file" accept=".csv,text/csv" hidden>
+        <button id="import" data-t="upload"></button>
+        <button class="solid" id="download" data-t="download"></button>
+      </div>
+    </div>
+    <noscript>Active JavaScript pour utiliser le simulateur. This lab requires JavaScript.</noscript>
+    <div id="notice" role="status"></div>
+    <section class="config card" aria-label="Simulation">
+      <div class="scenario">
+        <span class="over" data-t="scenario"></span>
+        <div class="tabs" id="weather">
+          <button data-case="mixed" data-t="mixed"></button>
+          <button data-case="overcast" data-t="overcast"></button>
+          <button data-case="night-shift" data-t="night-shift"></button>
+        </div>
+      </div>
+      <div id="days">
+        <span class="over" data-t="sample"></span>
+        <div class="pager">
+          <button id="previous" aria-label="Previous / Précédent">‹</button>
+          <span id="day"></span>
+          <button id="next" aria-label="Next / Suivant">›</button>
+        </div>
+      </div>
+      <div class="charge">
+        <label for="battery" class="over" data-t="battery"></label>
+        <div><input id="battery" type="range" min="0" max="12" value="2"><output for="battery" id="charge"></output></div>
+      </div>
+      <button id="reset" data-t="reset"></button>
+    </section>
+    <div class="workspace">
+      <section class="card visual">
+        <div class="section-title">
+          <h2 data-t="flow"></h2>
+          <label><span class="sr" data-t="policy"></span><select id="policy"></select></label>
+        </div>
+        <div class="legend">
+          <span><i class="line"></i><b id="active"></b></span>
+          <span><i class="dash"></i><b id="ref"></b></span>
+          <span><i class="bar"></i><b data-t="sun"></b></span>
+        </div>
+        <div id="plot" role="img"></div>
+        <div class="strip" id="slots"></div>
+        <div class="legend actions">
+          <span><i class="sw a0"></i><b data-t="sleep"></b></span>
+          <span><i class="sw a1"></i><b data-t="tiny"></b></span>
+          <span><i class="sw a2"></i><b data-t="full"></b></span>
+          <span class="hint" data-t="tip"></span>
+        </div>
+        <div class="inspect">
+          <div class="clock"><strong id="hour"></strong><small id="phase"></small></div>
+          <div><strong id="decision"></strong><p id="reason"></p></div>
+          <button id="play"></button>
+        </div>
+      </section>
+      <section class="card summary">
+        <div class="over" data-t="score"></div>
+        <div class="number"><strong id="score"></strong><span>pts</span></div>
+        <p id="delta"></p>
+        <div id="ranking"></div>
+        <small data-t="ceiling" style="color:var(--dim);margin-bottom:12px"></small>
+        <div class="stats">
+          <div><span data-t="covered"></span><strong id="served"></strong></div>
+          <div><span data-t="mistakes"></span><strong id="errors"></strong></div>
+          <div><span data-t="used"></span><strong id="energy"></strong></div>
+        </div>
+      </section>
+    </div>
+    <section class="card bench" id="bench">
+      <div class="section-title">
+        <h2 data-t="bench"></h2>
+        <span class="over" id="count"></span>
+      </div>
+      <p data-t="compare"></p>
+      <div class="bench-grid" id="numbers"></div>
+      <p data-t="interval" class="note"></p>
+    </section>
+    <details class="card">
+      <summary data-t="how"></summary>
+      <p data-t="rules"></p>
+      <p data-t="limits"></p>
+      <p data-t="privacy"></p>
+      <a href="https://github.com/bayeousmane1/sunslot-rl/blob/main/examples/day.csv" data-t="example"></a>
+    </details>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Baye Ousmane BEYE</span>
+    <a href="https://github.com/bayeousmane1/sunslot-rl/discussions/categories/q-a" data-t="questions"></a>
+    <a href="https://github.com/bayeousmane1/sunslot-rl#readme" data-t="source"></a>
+  </footer>
+</body>
+</html>
