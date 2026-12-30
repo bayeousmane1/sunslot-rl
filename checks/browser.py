@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 def main():
@@ -35,10 +35,10 @@ def main():
         assert page.locator("#hour").inner_text() == "06:00"
         page.locator("#play").click()
         page.locator("#upload").set_input_files("examples/day.csv")
-        assert page.locator("#day").inner_text() == "CSV"
+        expect(page.locator("#day")).to_have_text("CSV")
         page.locator("#upload").set_input_files(
             {"name": "bad.csv", "mimeType": "text/csv", "buffer": b"invalid"})
-        assert "Invalid CSV" in page.locator("#notice").inner_text()
+        expect(page.locator("#notice")).to_contain_text("Invalid CSV")
         page.locator("#reset").click()
         with page.expect_download() as download:
             page.locator("#download").click()
